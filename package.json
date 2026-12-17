@@ -1,6 +1,6 @@
 {
   "name": "pioarduino-node-helpers",
-  "version": "12.7.1",
+  "version": "12.8.0",
   "description": "Collection of Node.JS helpers for PlatformIO fork pioarduino",
   "main": "dist/index.js",
   "engines": {
@@ -9,8 +9,8 @@
   "scripts": {
     "build": "webpack --env build",
     "dev": "webpack --progress --watch --env dev",
-    "lint": "eslint --ext js src || exit 0",
-    "lint:fix": "eslint --ext js src --fix",
+    "lint": "eslint src || exit 0",
+    "lint:fix": "eslint src --fix",
     "format": "prettier --single-quote --print-width 88 --write \"src/**/*.js\"",
     "test": "node test/test-uv-only.mjs && node test/test-installer-script.mjs && node test/test-full-installation.mjs && node test/test-uv-platformio-install.mjs && node test/test-get-python.mjs && node test/test-project.js",
     "test:project": "node test/test-project.js",
@@ -49,21 +49,22 @@
   },
   "homepage": "https://github.com/pioarduino/pioarduino-node-helpers",
   "dependencies": {
-    "global-agent": "^3.0.0",
+    "global-agent": "^4.1.10",
     "got": "^11.8.6",
     "jsonrpc-lite": "~2.1.1",
     "semver": "^7.6.3",
-    "tar": "~7.5.22",
+    "tar": "~8.1.9",
     "tcp-port-used": "~1.0.3",
-    "ws": "~8.22.1"
+    "ws": "~8.23.3"
   },
   "devDependencies": {
+    "@eslint/js": "~10.0.1",
     "@types/node": "~20",
-    "eslint": "~8.56.0",
-    "eslint-import-resolver-webpack": "~0.13.11",
-    "eslint-plugin-import": "~2.31.0",
+    "eslint": "~10.17.0",
+    "eslint-plugin-import-x": "~4.20.3",
+    "globals": "~17.15.0",
     "prettier": "~3.4.2",
-    "webpack": "~5.105.4",
+    "webpack": "~5.113.0",
     "webpack-cli": "~6.0.1"
   }
 }

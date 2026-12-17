@@ -9,7 +9,7 @@
 import * as misc from './misc';
 import { getCoreDir, runPIOCommand } from './core';
 
-import WebSocket from 'ws'; // eslint-disable-line import/no-unresolved
+import WebSocket from 'ws'; // eslint-disable-line import-x/no-unresolved
 import crypto from 'crypto';
 import fs from 'fs';
 import got from 'got';

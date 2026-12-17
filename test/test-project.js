@@ -11,6 +11,25 @@
 // Simple unit tests for project-related functionality
 // These tests verify the rebuild-aware event filtering and project-scoped settings
 
+// These tests run without an installed pioarduino Core. ProjectObserver and
+// ProjectIndexer catch the resulting "Core is not installed" errors and log them
+// via console.warn, which is expected here; suppress only that noise.
+const CORE_MISSING = 'pioarduino Core is not installed';
+let suppressedCoreWarnings = 0;
+const originalWarn = console.warn;
+console.warn = (...args) => {
+  if (args.some((a) => (a instanceof Error ? a.message : String(a)).includes(CORE_MISSING))) {
+    suppressedCoreWarnings++;
+    return;
+  }
+  originalWarn(...args);
+};
+process.on('exit', () => {
+  if (suppressedCoreWarnings) {
+    console.log(`(suppressed ${suppressedCoreWarnings} expected "${CORE_MISSING}" warning(s))`);
+  }
+});
+
 console.log('Running project-related tests...');
 
 // Test 1: ProjectPool setProjectSettingsCallback
